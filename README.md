@@ -14,12 +14,14 @@ Requirements: Node.js 22.13+ and npm. The project uses Cloudflare D1 locally; it
    ```
 
    This enables one local administrator identity only for requests served on `localhost` or `127.0.0.1`. Hosted requests continue to require the Site's authenticated account.
+
 3. Build once so Wrangler configuration is generated: `npm run build`
 4. Apply the included D1 migration to the local database:
 
    ```sh
    node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_colorful_thing.sql
    ```
+
 5. Start the local built Site: `npm start` (it binds to `127.0.0.1`; use the URL printed in the terminal).
 
 For source editing with hot reload, use `npm run dev`. The local administrator mode is limited to loopback hostnames. Do not set `LOCAL_WORKSPACE=true` in hosted Site variables.
@@ -170,5 +172,3 @@ The portable build runs Vinext directly without a host `timeout` command. The ma
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
-
-# ai_training_2027_local_source

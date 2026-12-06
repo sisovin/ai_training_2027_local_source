@@ -6,3 +6,11 @@ export const programState = sqliteTable("program_state", {
   stateJson: text("state_json").notNull(),
   updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
+
+export const userAccess = sqliteTable("user_access", {
+  email: text("email").primaryKey(),
+  displayName: text("display_name").notNull().default(""),
+  role: text("role").notNull(),
+  permissionsJson: text("permissions_json").notNull(),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});
